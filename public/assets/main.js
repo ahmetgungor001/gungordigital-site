@@ -58,7 +58,7 @@ window.open('https://wa.me/905444518759?text='+encodeURIComponent(parts.join('\n
   const consentKey = 'gd_cookie_consent_gtm_v1';
   const template = document.getElementById('gd-gtm-source');
   const tagSource = template?.content.querySelector('script[src]')?.src
-    || 'https://www.googletagmanager.com/gtm.js?id=GTM-NLWD7CCN';
+    || 'https://www.googletagmanager.com/gtm.js?id=GTM-P6P6XZ42';
   let preference = null;
   try {
     preference = localStorage.getItem(consentKey);
