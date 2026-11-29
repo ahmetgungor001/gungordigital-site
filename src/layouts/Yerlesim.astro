@@ -1,0 +1,69 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import { basScriptleri, dogrulamaMetalari, fontLinki, tarsusSayfa } from '../lib/eski';
+
+interface Props {
+  baslik: string;
+  aciklama: string;
+  ogGorsel?: string;
+  jsonld?: string[];
+  govdeScriptleri?: string[];
+  mainAttr?: string;
+  govdeSinif?: string;
+  noindex?: boolean;
+}
+const { baslik, aciklama, ogGorsel, jsonld = [], govdeScriptleri = [], mainAttr = '', govdeSinif = '', noindex = false } = Astro.props;
+const kanonik = new URL(Astro.url.pathname, SITE.url).href;
+const varsayilanGorsel = tarsusSayfa('index')?.ogGorsel || '/assets/logo.png';
+const gorsel = new URL((ogGorsel || varsayilanGorsel).replace(SITE.eskiAltAlan, ''), SITE.url).href;
+const bas = basScriptleri();
+const dogrulama = dogrulamaMetalari();
+// eski main etiketinin class değerini koru
+const mainSinif = (mainAttr.match(/class\s*=\s*"([^"]*)"/) || [])[1] || '';
+const font = fontLinki();
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{baslik}</title>
+  <meta name="description" content={aciklama}>
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}>
+  <link rel="canonical" href={kanonik}>
+  {dogrulama.map((v) => <meta name="google-site-verification" content={v}>)}
+  <meta name="author" content="Güngör Digital">
+  <meta name="geo.region" content="TR-33">
+  <meta name="geo.placename" content="Tarsus, Mersin">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Güngör Digital">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content={baslik}>
+  <meta property="og:description" content={aciklama}>
+  <meta property="og:url" content={kanonik}>
+  <meta property="og:image" content={gorsel}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={baslik}>
+  <meta name="twitter:description" content={aciklama}>
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {font && <link rel="stylesheet" href={font}>}
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/site-ek.css">
+  {bas.map((s) => <Fragment set:html={s} />)}
+  {jsonld.map((j) => <script type="application/ld+json" set:html={j} />)}
+</head>
+<body class={govdeSinif || undefined}>
+  <Header />
+  <main id="main" class={mainSinif || undefined}>
+    <slot />
+  </main>
+  <Footer />
+  <script is:inline src="/assets/main.js" defer></script>
+  {govdeScriptleri.map((s) => <Fragment set:html={s} />)}
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+// Kök seviyedeki taşınan sayfalar:
+//  - eski tarsus sitesinden: iletisim, kvkk, cerez-politikasi
+//  - eski gungordigital.com sitesinden: gizlilik, kosullar, veri-silme (mağaza listeleri bu adreslere bağlı)
+import EskiIcerik from '../components/EskiIcerik.astro';
+import { tarsusDosyalari, tarsusSayfa, kokSayfalari, kokSayfa } from '../lib/eski';
+import { yeniYol } from '../data/site';
+
+export function getStaticPaths() {
+  const tarsus = tarsusDosyalari()
+    .map((dosya) => ({ dosya, yol: yeniYol(dosya) }))
+    .filter((s) => !s.yol.startsWith('/tarsus/'))
+    .map((s) => ({ params: { sayfa: s.yol.replaceAll('/', '') }, props: { kaynak: 'tarsus', dosya: s.dosya } }));
+  const kok = kokSayfalari().map((ad) => ({ params: { sayfa: ad }, props: { kaynak: 'kok', dosya: ad } }));
+  // Aynı ad iki yerde varsa kök sitedeki geçerli olsun
+  const kokAdlari = new Set(kok.map((k) => k.params.sayfa));
+  return [...tarsus.filter((t) => !kokAdlari.has(t.params.sayfa)), ...kok];
+}
+const { kaynak, dosya } = Astro.props;
+const sayfa = kaynak === 'kok' ? kokSayfa(dosya) : tarsusSayfa(dosya);
+---
+<EskiIcerik sayfa={sayfa} sar={kaynak === 'kok'} kaynak={kaynak === 'kok' ? `eski-site/kok/${dosya}/index.html` : `eski-site/tarsus/${dosya}.html`} />

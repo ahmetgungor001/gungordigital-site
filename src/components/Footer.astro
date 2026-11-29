@@ -1,0 +1,54 @@
+---
+import Ikon from './Ikon.astro';
+import { SITE, HIZMETLER, OYUNLAR } from '../data/site';
+const yil = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand"><img src="/assets/logo.png" alt="" width="34" height="34"><b>Güngör Digital</b></div>
+        <p>Tarsus ve Mersin merkezli yazılım ve dijital ajans. İşletmelere ERP danışmanlığı, mobil uygulama, Google Ads, sosyal medya ve kurumsal web; ayrıca kendi oyunlarımızı ve uygulamalarımızı geliştiriyoruz.</p>
+      </div>
+      <div>
+        <h3>Hizmetler</h3>
+        <ul>{HIZMETLER.map((h) => <li><a href={h.yol}>{h.menu}</a></li>)}</ul>
+      </div>
+      <div>
+        <h3>Ürünler ve oyunlar</h3>
+        <ul>
+          <li><a href="/oto-servis-uygulamasi/">Oto Servis Uygulaması</a></li>
+          {OYUNLAR.map((o) => <li><a href={o.url} rel="noopener">{o.ad}</a></li>)}
+        </ul>
+        <h3 style="margin-top:22px">İletişim</h3>
+        <ul class="fcontact">
+          <li><Ikon ad="konum" /><span>{SITE.bolge}</span></li>
+          <li><Ikon ad="tel" /><a href={`tel:${SITE.telefon}`}>{SITE.telefonGoster}</a></li>
+          <li><Ikon ad="mail" /><a href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a></li>
+          <li><Ikon ad="wa" /><a href={SITE.whatsapp} rel="noopener">WhatsApp ile yazın</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kurumsal</h3>
+        <ul>
+          <li><a href="/hakkimizda/">Hakkımızda</a></li>
+          <li><a href="/nasil-calisiyoruz/">Nasıl çalışıyoruz</a></li>
+          <li><a href="/iletisim/">Ücretsiz keşif görüşmesi</a></li>
+          <li><a href="/kvkk/">KVKK Aydınlatma Metni</a></li>
+          <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
+          <li><a href="/gizlilik/">Uygulama Gizlilik Politikası</a></li>
+          <li><a href="/kosullar/">Kullanım Koşulları</a></li>
+          <li><a href="/veri-silme/">Veri silme talebi</a></li>
+          <li><button type="button" class="linklike" data-cookie-settings>Çerez tercihleri</button></li>
+          <li><a href="/sitemap-index.xml">Site haritası</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© {yil} Güngör Digital. Tüm hakları saklıdır.</span><span>Tarsus · Mersin</span></div>
+  </div>
+</footer>
+<a class="wa-float" href={SITE.whatsapp} rel="noopener" aria-label="WhatsApp ile yazın"><Ikon ad="wa" />WhatsApp</a>
+<div class="mbar" role="navigation" aria-label="Hızlı iletişim">
+  <a class="mb-wa" href={SITE.whatsapp} rel="noopener"><Ikon ad="wa" />WhatsApp</a>
+  <a class="mb-call" href={`tel:${SITE.telefon}`}><Ikon ad="tel" />Ara</a>
+</div>

@@ -1,0 +1,17 @@
+---
+import Yerlesim from '../layouts/Yerlesim.astro';
+import Ikon from '../components/Ikon.astro';
+---
+<Yerlesim baslik="Sayfa bulunamadı | Güngör Digital" aciklama="Aradığınız sayfa bulunamadı." noindex>
+  <section class="section bulunamadi">
+    <div class="wrap">
+      <div class="label">404</div>
+      <h1>Aradığınız sayfa bulunamadı</h1>
+      <p class="lead">Sayfa taşınmış olabilir. Hizmetlerimize veya ana sayfaya dönebilirsiniz.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn btn-primary" href="/">Ana sayfa <Ikon ad="ok" /></a>
+        <a class="btn btn-outline" href="/tarsus/">Hizmetler</a>
+      </div>
+    </div>
+  </section>
+</Yerlesim>

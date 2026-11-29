@@ -1,0 +1,24 @@
+---
+// Eski siteden taşınan bir sayfayı yeni yerleşimle gösterir.
+import Yerlesim from '../layouts/Yerlesim.astro';
+import type { EskiSayfa } from '../lib/eski';
+interface Props { sayfa: EskiSayfa | null; kaynak: string; sar?: boolean }
+const { sayfa, kaynak, sar = false } = Astro.props;
+// Başka tasarımdan gelen sayfalar (ör. oyun stüdyosu yasal metinleri) standart kapsayıcıya alınır
+const icerik = sayfa && sar && !/class="[^"]*\bwrap\b/.test(sayfa.main)
+  ? `<section class="section"><div class="wrap yasal-metin">${sayfa.main}</div></section>`
+  : sayfa?.main ?? '';
+const baslik = sayfa ? sayfa.baslik.replace(/\s*\|\s*Güngör Digital\s*$/, '') + ' | Güngör Digital' : 'Sayfa hazırlanıyor | Güngör Digital';
+---
+{sayfa ? (
+  <Yerlesim baslik={baslik} aciklama={sayfa.aciklama} ogGorsel={sayfa.ogGorsel} jsonld={sayfa.jsonld} govdeScriptleri={sayfa.govdeScriptleri} mainAttr={sayfa.mainAttr} govdeSinif={sayfa.govdeSinif}>
+    <Fragment set:html={icerik} />
+  </Yerlesim>
+) : (
+  <Yerlesim baslik={baslik} aciklama="Bu sayfa hazırlanıyor." noindex>
+    <section class="section"><div class="wrap">
+      <h1>Bu sayfa hazırlanıyor</h1>
+      <p class="lead">Eski içerik dosyası bulunamadı: <code>{kaynak}</code>. Kurulum notundaki adımla eski site dosyalarını <code>eski-site/</code> klasörüne kopyalayın.</p>
+    </div></section>
+  </Yerlesim>
+)}

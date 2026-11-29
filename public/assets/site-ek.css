@@ -1,0 +1,26 @@
+/* Yeni sayfalar için küçük eklemeler. Renk ve ölçüler mevcut style.css değişkenlerinden gelir. */
+
+.yasal-metin { max-width: 820px; }
+.yasal-metin h1 { margin-bottom: 16px; }
+.yasal-metin h2 { margin: 32px 0 10px; font-size: 1.25rem; }
+.yasal-metin h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+.yasal-metin p, .yasal-metin li { color: var(--muted); line-height: 1.7; }
+.yasal-metin ul, .yasal-metin ol { padding-left: 1.2em; margin: 10px 0; }
+
+.urun-kart .more .ic { width: 16px; height: 16px; }
+
+.rapor-ornek { position: relative; }
+.rapor-ornek .rapor-baslik { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--wa); }
+.rapor-ornek .rapor-baslik b { color: var(--ink); }
+.rapor-ornek .rapor-etiket {
+  margin-left: auto; font-size: .7rem; letter-spacing: .06em; font-weight: 700;
+  color: var(--muted); border: 1px solid var(--line2); border-radius: var(--r); padding: 2px 8px;
+}
+.rapor-ornek .rapor-satirlar { list-style: none; padding: 0; margin: 0 0 14px; border-top: 1px solid var(--line); }
+.rapor-ornek .rapor-satirlar li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rapor-ornek .rapor-satirlar span { color: var(--muted); }
+.rapor-ornek p { margin: 8px 0 0; font-size: .95rem; }
+
+.magaza-rozetleri { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+
+.bulunamadi { text-align: center; padding: 96px 0; }

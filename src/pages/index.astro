@@ -1,85 +1,153 @@
 ---
-import Studio from '../layouts/Studio.astro';
+import Yerlesim from '../layouts/Yerlesim.astro';
+import Ikon from '../components/Ikon.astro';
+import { SITE, HIZMETLER, OYUNLAR } from '../data/site';
 
-const projects = [
-  {
-    name: 'Kelime Oyunu 3D',
-    category: 'Mobil oyun',
-    description: 'Harfleri üç boyutlu bir dünyada birleştirip gizli kelimeleri bul.',
-    href: 'https://kelimeoyunu3d.gungordigital.com/',
-    link: 'Kelime Oyunu 3D’yi keşfet',
-    style: 'cube',
-  },
-  {
-    name: 'Boncuk Kelime Bulmaca',
-    category: 'Mobil oyun',
-    description: 'Harf ızgarasında Türkçe, İngilizce ve Almanca gizli kelimeleri keşfet.',
-    href: 'https://boncuk.gungordigital.com/',
-    link: 'Boncuk’u keşfet',
-    style: 'beads',
-  },
-  {
-    name: 'İşletmeler için yazılım',
-    category: 'Tarsus ve Mersin',
-    description: 'İşletmelere özel yazılım, ERP danışmanlığı, mobil uygulama ve web tasarım.',
-    href: 'https://tarsus.gungordigital.com/',
-    link: 'Hizmetleri incele',
-    style: 'systems',
-  },
+import { fabrikaHero, tarsusSayfa } from '../lib/eski';
+
+const kartlar = HIZMETLER.filter((h) => h.ozet);
+// Eski ana sayfadaki fabrika sahnesi varsa aynen kullanılır; yoksa sade hero gösterilir.
+const fabrika = fabrikaHero();
+const jsonld = [
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.ad,
+    url: SITE.url,
+    logo: `${SITE.url}/assets/logo.png`,
+    email: SITE.eposta,
+    telephone: SITE.telefon,
+    areaServed: ['Tarsus', 'Mersin', 'Adana'],
+    address: { '@type': 'PostalAddress', addressLocality: 'Tarsus', addressRegion: 'Mersin', addressCountry: 'TR' },
+  }),
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.ad, url: SITE.url, inLanguage: 'tr-TR' }),
 ];
-
-const board = ['G', 'Ü', 'N', 'G', 'Ö', 'R', 'O', 'Y', 'U', 'N', 'L', 'A', 'Ü', 'R', 'E', 'T', 'İ', 'M'];
 ---
-<Studio
-  title="Güngör Digital | Oyun ve Yazılım Stüdyosu"
-  description="Tarsus merkezli Güngör Digital’in mobil oyunlarını ve yazılım projelerini keşfedin. Kelime Oyunu 3D, Boncuk ve işletmelere özel yazılım."
+<Yerlesim
+  baslik="Güngör Digital | Tarsus ve Mersin Yazılım, Reklam ve Dijital Ürünler"
+  aciklama="Tarsus ve Mersin'de ERP danışmanlığı, mobil uygulama, Google ve Meta reklamları, kurumsal web sitesi. Kendi uygulamalarımızı ve oyunlarımızı da geliştiriyoruz."
+  jsonld={jsonld}
+  govdeScriptleri={fabrika?.scriptler ?? []}
+  govdeSinif={tarsusSayfa('index')?.govdeSinif || 'home'}
 >
-  <main id="main">
-    <section class="hero frame">
-      <div class="hero-copy">
-        <p class="label">Tarsus · Oyun ve yazılım stüdyosu</p>
-        <h1>Oyunlar ve <em>dijital ürünler</em> geliştiriyoruz.</h1>
-        <p class="intro">Kelime oyunları, mobil uygulamalar ve işletmelerin işini kolaylaştıran yazılımlar.</p>
-        <a class="action" href="#projeler">Projeleri keşfet <span aria-hidden="true">↓</span></a>
+  {fabrika ? <Fragment set:html={fabrika.html} /> : (
+  <div class="page-hero-shell">
+    <section class="hero-light">
+      <div class="wrap page-hero">
+        <div>
+          <span class="label">Tarsus · Mersin · Yazılım ve dijital ajans</span>
+          <h1 style="margin-top:8px">İşletmenize yazılım, reklam ve dijital ürünler</h1>
+          <p class="lead">Tarsus ve Mersin'deki işletmelere ERP danışmanlığı, mobil uygulama, Google ve Meta reklamları ve kurumsal web sitesi hizmeti veriyoruz. Kendi uygulamalarımızı ve oyunlarımızı da geliştiriyoruz.</p>
+          <div class="btns">
+            <a class="btn btn-primary" href="/iletisim/">Ücretsiz keşif görüşmesi <Ikon ad="ok" /></a>
+            <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener"><Ikon ad="wa" />WhatsApp</a>
+          </div>
+        </div>
+        <img class="page-art" src="/assets/dijital-fabrika.svg" alt="" width="544" height="280">
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="board">
-          {board.map((letter) => <span>{letter}</span>)}
+    </section>
+  </div>
+  )}
+
+  <section class="section" id="hizmetler">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">İşletmeler için</div>
+        <h2>Hizmetlerimiz</h2>
+        <p>Fabrika içi süreçlerden müşteri bulmaya kadar; tek muhatapla, yazılı teklif ve düzenli raporla çalışırız.</p>
+      </div>
+      <div class="grid grid-3">
+        {kartlar.map((h) => (
+          <a class="card" href={h.yol}>
+            <div class="icon-box"><Ikon ad={h.ikon as any} /></div>
+            <span class="tagchip">{h.etiket}</span>
+            <h3>{h.menu}</h3>
+            <p>{h.ozet}</p>
+            <span class="more">Detaylı bilgi <Ikon ad="ok" /></span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:24px"><a class="btn btn-outline" href="/tarsus/">Tarsus ve Mersin hizmetlerinin tamamı <Ikon ad="ok" /></a></p>
+    </div>
+  </section>
+
+  <section class="section alt" id="urunler">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Kendi ürünlerimiz</div>
+        <h2>Uygulamalar ve oyunlar</h2>
+        <p>Müşteri işlerinin yanında kendi ürünlerimizi de geliştiriyoruz. Her oyunun kendi sayfası var.</p>
+      </div>
+      <div class="grid grid-3">
+        <a class="card urun-kart" href="/oto-servis-uygulamasi/">
+          <div class="icon-box"><Ikon ad="arac" /></div>
+          <span class="tagchip">OTO SERVİS UYGULAMASI</span>
+          <h3>Usta: sesle iş emri</h3>
+          <p>Sanayideki oto tamir ustaları için konuşarak iş emri açma, cari ve stok takibi, WhatsApp'tan müşteriye iş özeti.</p>
+          <span class="more">İncele <Ikon ad="ok" /></span>
+        </a>
+        {OYUNLAR.map((o) => (
+          <a class="card urun-kart" href={o.url} rel="noopener">
+            <div class="icon-box"><Ikon ad="oyun" /></div>
+            <span class="tagchip">{o.etiket}</span>
+            <h3>{o.ad}</h3>
+            <p>{o.ozet}</p>
+            <span class="more">Oyunun sayfasına git <Ikon ad="disari" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="yaklasim">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Nasıl çalışıyoruz?</div>
+        <h2>Ne yaptığımızı her zaman görürsünüz</h2>
+        <p>Reklam ve yazılım işlerinde en sık duyduğumuz şikâyet, ne yapıldığının görülmemesi. Bu yüzden her işi yazılı kapsamla başlatıp düzenli raporla yürütüyoruz.</p>
+      </div>
+      <div class="process">
+        <div><b>1</b><h3>Keşif</h3><p>İşletmenizi, rakiplerinizi ve mevcut durumunuzu birlikte inceleriz.</p></div>
+        <div><b>2</b><h3>Yazılı teklif</h3><p>Kapsam, süre ve ücret yazılı olarak netleşir; sürpriz kalem olmaz.</p></div>
+        <div><b>3</b><h3>Kurulum</h3><p>Reklam hesabı, web sitesi veya yazılım kurulur; ölçüm baştan doğru ayarlanır.</p></div>
+        <div><b>4</b><h3>Düzenli rapor</h3><p>Harcama ve sonuçlar sade bir özetle WhatsApp'tan size gelir.</p></div>
+      </div>
+      <p style="margin-top:24px"><a class="btn btn-outline" href="/nasil-calisiyoruz/">Çalışma şeklimiz ve örnek rapor <Ikon ad="ok" /></a></p>
+    </div>
+  </section>
+
+  <section class="section alt" id="hakkimizda">
+    <div class="wrap split">
+      <div>
+        <div class="label">Hakkımızda</div>
+        <h2>Üretimi ve satışı bilen yazılım ekibi</h2>
+        <p>2008'den bu yana web ve yazılım geliştiriyoruz. Online satış ve Google Ads kampanya yönetimi tarafında da, bir üretim işletmesinin ERP modüllerini sıfırdan yazma tarafında da çalıştık.</p>
+        <p>Bu yüzden bir web sitesini, bir reklam kampanyasını ya da bir ERP projesini işletmenin gerçek iş akışına göre kurarız.</p>
+        <p style="margin-top:20px"><a class="btn btn-outline" href="/hakkimizda/">Hakkımızda daha fazlası <Ikon ad="ok" /></a></p>
+      </div>
+      <aside class="panel">
+        <h3>Tek muhatap</h3>
+        <p>Web, reklam ve yazılım işlerinizi aynı kişiyle konuşursunuz.</p>
+        <ul class="checks" style="margin-top:14px">
+          <li><Ikon ad="tik" /><span>Tarsus ve Mersin'de yüz yüze görüşme</span></li>
+          <li><Ikon ad="tik" /><span>Kapsam ve ücret yazılı teklifte</span></li>
+          <li><Ikon ad="tik" /><span>Reklam ve yazılım işinde düzenli raporlama</span></li>
+          <li><Ikon ad="tik" /><span>Kod ve reklam hesabı sahipliği teklifte yazılı</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Projenizi konuşalım</h2>
+        <p>WhatsApp'tan yazın veya arayın; ihtiyacınızı dinleyip size uygun yolu birlikte belirleyelim.</p>
+        <div class="btns">
+          <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener"><Ikon ad="wa" />WhatsApp'tan yazın</a>
+          <a class="btn btn-outline" href={`tel:${SITE.telefon}`}><Ikon ad="tel" />Hemen arayın</a>
         </div>
       </div>
-    </section>
-
-    <section class="projects" id="projeler">
-      <div class="frame">
-        <h2>Projeler</h2>
-        <div class="projects-grid">
-          {projects.map((project) => (
-            <article class="project">
-              <div class:list={['project-art', project.style]} aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="project-copy">
-                <p class="label">{project.category}</p>
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
-                <a href={project.href}>{project.link} <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="studio frame" id="hakkinda">
-      <h2>Stüdyo</h2>
-      <p>Güngör Digital, Tarsus’ta geliştirdiğimiz oyunların ve yazılım ürünlerinin yayın adresi. Oyunlarımızı kendi sayfalarından inceleyebilir, Tarsus ve Mersin’de işletmelere sunduğumuz hizmetlere projeler bölümünden ulaşabilirsiniz.</p>
-    </section>
-
-    <section class="contact frame" id="iletisim">
-      <h2>İletişim</h2>
-      <p>İş birliği, destek veya geri bildirim için yazın.</p>
-      <div class="contact-links">
-        <a class="whatsapp-link" href="https://wa.me/905444518759">WhatsApp’tan mesaj yaz <span aria-hidden="true">↗</span></a>
-        <a href="mailto:destek@gungordigital.com">destek@gungordigital.com <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-  </main>
-</Studio>
+    </div>
+  </section>
+</Yerlesim>

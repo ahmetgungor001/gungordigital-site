@@ -1,0 +1,108 @@
+---
+import Yerlesim from '../layouts/Yerlesim.astro';
+import Ikon from '../components/Ikon.astro';
+import { SITE, waMesaj } from '../data/site';
+
+const sss = [
+  ['Raporu nasıl alıyorum?', 'Haftalık kısa özet WhatsApp\'tan gelir. Ayrıntısını görmek isterseniz aynı verilerin olduğu canlı bir rapor bağlantısı da paylaşırız.'],
+  ['Reklam bütçesini kime ödüyorum?', 'Reklam bütçesi doğrudan Google veya Meta\'ya, sizin ödeme yönteminizle ödenir. Bizim ücretimiz yönetim ücretidir ve teklifte ayrı yazılır.'],
+  ['Reklam hesabı kimde kalıyor?', 'Hesap sahipliği ve erişim konusu teklifte yazılı olarak netleşir. Çalışma bittiğinde neyin size devredileceğini baştan bilirsiniz.'],
+  ['Sonuç alınmazsa ne oluyor?', 'Haftalık rapor tam da bunun için var. Bir kampanya işe yaramıyorsa bunu rakamla görür, değiştirir veya durdururuz.'],
+];
+const jsonld = [
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: sss.map(([s, c]) => ({ '@type': 'Question', name: s, acceptedAnswer: { '@type': 'Answer', text: c } })),
+  }),
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Nasıl çalışıyoruz', item: `${SITE.url}/nasil-calisiyoruz/` },
+    ],
+  }),
+];
+---
+<Yerlesim
+  baslik="Nasıl Çalışıyoruz: Şeffaf Reklam Yönetimi ve Haftalık Rapor | Güngör Digital"
+  aciklama="Tarsus ve Mersin'de Google ve Meta reklam yönetimi: yazılı kapsam, doğru ölçüm kurulumu ve her hafta WhatsApp'tan gelen sade rapor. Örnek raporu inceleyin."
+  jsonld={jsonld}
+>
+  <div class="page-hero-shell">
+    <section class="hero-light">
+      <div class="wrap page-hero">
+        <div>
+          <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> › Nasıl çalışıyoruz</nav>
+          <span class="label">Şeffaf çalışma</span>
+          <h1 style="margin-top:8px">Reklamınıza ne olduğunu her hafta görürsünüz</h1>
+          <p class="lead">İşletme sahiplerinden en sık duyduğumuz şikâyet şu: “Ajansa para verdim ama ne yapıldığını görmedim.” Biz her işi yazılı kapsamla başlatıyor, sonuçları her hafta sade bir özetle WhatsApp'tan gönderiyoruz.</p>
+          <div class="btns">
+            <a class="btn btn-primary" href={waMesaj('Merhaba, reklam yönetimi ve haftalık rapor hakkında bilgi almak istiyorum.')} rel="noopener">Bilgi alın <Ikon ad="ok" /></a>
+          </div>
+        </div>
+        <img class="page-art" src="/assets/hizmet-web.svg" alt="" width="544" height="280">
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Süreç</div>
+        <h2>Dört adımda çalışma şeklimiz</h2>
+      </div>
+      <div class="process">
+        <div><b>1</b><h3>Keşif</h3><p>İşletmenizi, müşterinizin sizi nasıl aradığını ve rakiplerinizi birlikte inceleriz. Varsa mevcut reklam hesabınıza bakarız.</p></div>
+        <div><b>2</b><h3>Yazılı teklif</h3><p>Hangi kanalda, hangi bütçeyle, ne kadar süre çalışacağımız ve yönetim ücreti yazılı olarak netleşir.</p></div>
+        <div><b>3</b><h3>Ölçüm kurulumu</h3><p>Arama, WhatsApp mesajı ve form gibi gerçek müşteri hareketleri ölçülecek şekilde ayarlanır. Ölçüm yoksa rapor da olmaz.</p></div>
+        <div><b>4</b><h3>Haftalık rapor</h3><p>Her hafta harcamayı, gelen arama ve mesaj sayısını, bir sonraki adımı sade bir dille yazarız.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split">
+      <div>
+        <div class="label">Örnek</div>
+        <h2>Haftalık rapor böyle görünür</h2>
+        <p>Teknik terim yok. Kaç lira harcandı, kaç kişi aradı veya yazdı, bir müşteri adayı kaça geldi ve bu hafta ne değişecek.</p>
+        <p class="muted">Yandaki rakamlar biçimi göstermek için verilmiş temsili örnektir; gerçek bir müşterinin verisi değildir.</p>
+      </div>
+      <aside class="panel rapor-ornek" aria-label="Temsili haftalık rapor örneği">
+        <div class="rapor-baslik"><Ikon ad="wa" /><b>Haftalık reklam özeti</b><span class="rapor-etiket">TEMSİLİ ÖRNEK</span></div>
+        <ul class="rapor-satirlar">
+          <li><span>Harcama</span><b>2.400 TL</b></li>
+          <li><span>Telefon araması</span><b>14</b></li>
+          <li><span>WhatsApp mesajı</span><b>9</b></li>
+          <li><span>Müşteri adayı başına maliyet</span><b>104 TL</b></li>
+        </ul>
+        <p><b>Bu hafta ne yaptık:</b> Akşam 22:00'den sonraki gösterimleri kapattık, o saatlerde arama gelmiyordu.</p>
+        <p><b>Önümüzdeki hafta:</b> En çok arama getiren “kombi servisi” kelimesine bütçe kaydıracağız.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="sss">
+    <div class="wrap">
+      <div class="section-head"><div class="label">Sık sorulan sorular</div><h2>Merak edilenler</h2></div>
+      <div class="faq-acc">
+        {sss.map(([s, c]) => <details><summary>{s}</summary><p>{c}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Reklam hesabınıza birlikte bakalım</h2>
+        <p>Şu an reklam veriyorsanız hesabınızı inceleyip neyin işe yarayıp neyin yaramadığını söyleyelim.</p>
+        <div class="btns">
+          <a class="btn btn-wa" href={waMesaj('Merhaba, reklam hesabımın incelenmesini istiyorum.')} rel="noopener"><Ikon ad="wa" />WhatsApp'tan yazın</a>
+          <a class="btn btn-outline" href={`tel:${SITE.telefon}`}><Ikon ad="tel" />Hemen arayın</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Yerlesim>

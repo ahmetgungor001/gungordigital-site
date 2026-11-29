@@ -1,0 +1,15 @@
+---
+// Eski tarsus sitesindeki hizmet sayfaları -> /tarsus/<ad>/
+import EskiIcerik from '../../components/EskiIcerik.astro';
+import { tarsusDosyalari, tarsusSayfa } from '../../lib/eski';
+import { yeniYol } from '../../data/site';
+
+export function getStaticPaths() {
+  return tarsusDosyalari()
+    .map((dosya) => ({ dosya, yol: yeniYol(dosya) }))
+    .filter((s) => s.yol.startsWith('/tarsus/') && s.yol !== '/tarsus/')
+    .map((s) => ({ params: { sayfa: s.yol.split('/')[2] }, props: { dosya: s.dosya } }));
+}
+const { dosya } = Astro.props;
+---
+<EskiIcerik sayfa={tarsusSayfa(dosya)} kaynak={`eski-site/tarsus/${dosya}.html`} />

@@ -1,0 +1,41 @@
+---
+import Ikon from './Ikon.astro';
+import { SITE, MENU, HIZMETLER } from '../data/site';
+const yol = Astro.url.pathname;
+const aktifMi = (m: string) => (m === '/' ? yol === '/' : yol.startsWith(m.split('#')[0]) && m.split('#')[0] !== '/');
+---
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Güngör Digital - Ana sayfa"><img src="/assets/logo.png" alt="Güngör Digital logosu" width="38" height="38"><span class="logo-t"><b>Güngör Digital</b><small>TARSUS / MERSİN</small></span></a>
+    <nav class="menu-overlay" id="menu" aria-label="Ana menü" hidden>
+      <div class="menu-inner wrap">
+        <ul class="menu-links">
+          {MENU.map((m) => (
+            <li>
+              <a href={m.yol} aria-current={aktifMi(m.yol) ? 'page' : undefined}>{m.ad}</a>
+              {m.alt && (
+                <ul class="menu-services">
+                  {HIZMETLER.map((h) => <li><a href={h.yol}>{h.menu}</a></li>)}
+                  <li><a href="/oto-servis-uygulamasi/">Oto Servis Uygulaması</a></li>
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div class="menu-visual" aria-hidden="true">
+          <img src="/assets/uretim-sahasi.jpg" alt="" width="1500" height="844" loading="lazy" decoding="async">
+          <img src="/assets/robot-kalite.jpg" alt="" width="1450" height="816" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-wa btn-sm hide-m" href={SITE.whatsapp} rel="noopener"><Ikon ad="wa" />WhatsApp</a>
+      <a class="btn btn-primary btn-sm" href="/iletisim/">İletişim <Ikon ad="ok" /></a>
+      <button class="nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu">
+        <svg class="nav-grid-icon" viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" d="M2 7l8-5v6l-8 5zm13 0l8-5v6l-8 5zm13 0l8-5v6l-8 5zM2 17l8-5v6l-8 5zm13 0l8-5v6l-8 5zm13 0l8-5v6l-8 5zM2 27l8-5v6l-8 5zm13 0l8-5v6l-8 5zm13 0l8-5v6l-8 5z"></path></svg>
+        <svg class="nav-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
