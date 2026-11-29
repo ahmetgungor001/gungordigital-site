@@ -1,4 +1,5 @@
-import * as THREE from './vendor/three.module.min.js';
+// three.js sayfa yüklendikten ve tarayıcı boşa çıktıktan sonra yüklenir (ilk açılışı bloklamasın).
+let THREE;
 
 const canvas = document.querySelector('.factory-canvas');
 const hero = canvas.closest('.hero');
@@ -49,9 +50,18 @@ function updateShow(index, clock, opening, progress) {
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function startFactory() {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: devicePixelRatio < 1.5, powerPreference: 'low-power' });
   renderer.setClearColor(0x190e31, 0);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+  let pixelRatio = Math.min(devicePixelRatio, 1.5);
+  renderer.setPixelRatio(pixelRatio);
+  // GPU yoksa (yazılımsal WebGL) animasyon işlemciyi kilitler: sabit kare göster, kullanıcı isterse oynatır.
+  let softwareGl = false;
+  try {
+    const gl = renderer.getContext();
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+    softwareGl = /swiftshader|llvmpipe|software|basic render|softpipe/i.test(String(name));
+  } catch (e) { /* bilgi alınamazsa normal devam */ }
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.4;
   const scene = new THREE.Scene();
@@ -375,8 +385,11 @@ function startFactory() {
   box(side,.18,.15,5.5,edge,0,0,0);
 
   let visible = true;
-  let paused = reducedMotion.matches;
+  let paused = reducedMotion.matches || softwareGl;
   let useStaticPose = paused;
+  let lastDraw = 0;
+  let slowFrames = 0;
+  let measured = 0;
   let elapsed = 0;
   let previous;
   let frame;
@@ -445,9 +458,34 @@ function startFactory() {
   }
   function tick(now) {
     frame = undefined;
+    // dar ekranlarda ~30 fps yeterli; pil ve işlemci tasarrufu
+    if (sceneWidth < 850 && now - lastDraw < 32) { schedule(); return; }
+    lastDraw = now;
     if (previous !== undefined) elapsed += Math.min((now-previous)/1000,.05);
     previous = now;
+    const t0 = performance.now();
     render(elapsed);
+    const cost = performance.now() - t0;
+    // cihaz yetişemiyorsa önce çözünürlüğü düşür, yine yetişemezse animasyonu durdur
+    if (measured < 90) {
+      measured++;
+      if (cost > 24) slowFrames++;
+      if (slowFrames >= 8) {
+        slowFrames = 0;
+        if (pixelRatio > 1) {
+          pixelRatio = 1;
+          renderer.setPixelRatio(1);
+          resize();
+          measured = 0;
+        } else {
+          paused = true;
+          useStaticPose = true;
+          updateButton();
+          render(elapsed);
+          return;
+        }
+      }
+    }
     schedule();
   }
   function schedule() {
@@ -477,7 +515,7 @@ function startFactory() {
   };
   control.addEventListener('click', () => {
     paused = !paused;
-    if (!paused) useStaticPose = false;
+    if (!paused) { useStaticPose = false; measured = 90; }
     updateButton();
     sync();
   });
@@ -507,8 +545,30 @@ function startFactory() {
   schedule();
 }
 
-try {
-  startFactory();
-} catch (error) {
-  console.warn('3B fabrika başlatılamadı.', error);
+// GPU olmayan ortamlarda (yazılımsal WebGL) 3B sahne hiç yüklenmez; sabit görsel kalır.
+function yazilimsalGl() {
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl2') || c.getContext('webgl');
+    if (!gl) return true;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    const lose = gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+    return /swiftshader|llvmpipe|software|basic render|softpipe/i.test(name);
+  } catch (e) { return false; }
 }
+async function baslat() {
+  if (yazilimsalGl()) return;
+  try {
+    THREE = await import('./vendor/three.module.min.js');
+    startFactory();
+  } catch (error) {
+    console.warn('3B fabrika başlatılamadı.', error);
+  }
+}
+const bosta = () => ('requestIdleCallback' in window)
+  ? requestIdleCallback(baslat, { timeout: 2500 })
+  : setTimeout(baslat, 600);
+if (document.readyState === 'complete') bosta();
+else addEventListener('load', bosta, { once: true });

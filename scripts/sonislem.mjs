@@ -49,6 +49,8 @@ for (const f of dosyalar(DIST, /\.(html|css|js)$/i)) {
     const korunanlar = [];
     yeni = eski.replace(korunanEtiket, (m) => { korunanlar.push(m); return `__KORUNAN_${korunanlar.length - 1}__`; });
     yeni = cevir(yeni).replace(/__KORUNAN_(\d+)__/g, (_m, i) => korunanlar[Number(i)]);
+    // sayfa başı görseli (LCP) öncelikli indirilsin
+    yeni = yeni.replace(/<img class="page-art"(?![^>]*fetchpriority)/, '<img class="page-art" fetchpriority="high"');
   } else {
     yeni = cevir(eski);
   }

@@ -24,3 +24,34 @@
 .magaza-rozetleri { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 
 .bulunamadi { text-align: center; padding: 96px 0; }
+
+/* Ana sayfadaki yeni bölümler: alt sayfalardaki karanlık kart sistemiyle aynı renkler.
+   Eski style.css ana sayfada yalnızca kendi bildiği bölümleri karartıyor. */
+.home #hizmetler, .home #urunler, .home #yaklasim {
+  --ink: #f8effb; --muted: #d9cbe7; --primary: var(--mint);
+  --line: #5d486f; --line2: #795f8c;
+  background: #1b102e; color: var(--ink);
+}
+.home #urunler { background: #271a3f; }
+.home :is(#hizmetler, #urunler, #yaklasim) :is(h2, .section-head p) { color: var(--ink); }
+.home :is(#hizmetler, #urunler, #yaklasim) .label { color: var(--mint); }
+.home :is(#hizmetler, #urunler) .card {
+  background: #2c1d44; color: var(--ink); border-color: var(--line2); box-shadow: none;
+}
+.home :is(#hizmetler, #urunler) .card:hover { border-color: var(--mint); }
+.home :is(#hizmetler, #urunler) .card h3 { color: var(--ink); }
+.home :is(#hizmetler, #urunler) .card p { color: var(--muted); }
+.home :is(#hizmetler, #urunler) .card .tagchip { color: var(--muted); }
+.home :is(#hizmetler, #urunler) .card .more { color: var(--mint); }
+.home :is(#hizmetler, #urunler) .card .icon-box { background: #36254c; color: var(--mint); }
+.home :is(#hizmetler, #urunler, #yaklasim) .btn-outline { color: #fff; border-color: var(--line2); }
+
+/* Çerez bandındaki bağlantı metinden yalnız renkle ayrılmasın (erişilebilirlik) */
+#cc-banner a, .yasal-metin a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Erişilebilirlik: metin içi bağlantılar ayırt edilsin, düşük kontrastlı rozetler okunsun */
+main p a:not(.btn):not(.card), main li a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
+main p a:not(.btn):not(.card) { color: var(--mint, #8af0b5); }
+.badge-ok { background: #1f4a37 !important; color: #c9f7dc !important; }
+.info-box h2{font-size:.85rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;font-weight:600}
+.info-box h2 .ic{width:16px;height:16px;color:var(--primary)}

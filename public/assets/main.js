@@ -101,7 +101,7 @@ window.open('https://wa.me/905444518759?text='+encodeURIComponent(parts.join('\n
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', 'Çerez tercihleri');
-    banner.innerHTML = '<p><strong>Çerez tercihiniz</strong>Onay verirseniz analiz ve reklam etiketlerini yönetmek için Google Tag Manager yüklenir. Ayrıntılar için <a href="/cerez-politikasi.html">Çerez Politikası</a>.</p><div class="cc-btns"><button type="button" class="btn btn-outline btn-sm" data-cc="rejected">Reddet</button><button type="button" class="btn btn-outline btn-sm" data-cc="accepted">Kabul et</button></div>';
+    banner.innerHTML = '<p><strong>Çerez tercihiniz</strong>Onay verirseniz analiz ve reklam etiketlerini yönetmek için Google Tag Manager yüklenir. Ayrıntılar için <a href="/cerez-politikasi/">Çerez Politikası</a>.</p><div class="cc-btns"><button type="button" class="btn btn-outline btn-sm" data-cc="rejected">Reddet</button><button type="button" class="btn btn-outline btn-sm" data-cc="accepted">Kabul et</button></div>';
     banner.addEventListener('click', event => {
       const value = event.target.closest('button[data-cc]')?.dataset.cc;
       if (!value) return;
