@@ -44,7 +44,7 @@
 .home :is(#hizmetler, #urunler) .card .tagchip { color: var(--muted); }
 .home :is(#hizmetler, #urunler) .card .more { color: var(--mint); }
 .home :is(#hizmetler, #urunler) .card .icon-box { background: #36254c; color: var(--mint); }
-.home :is(#hizmetler, #urunler, #yaklasim) .btn-outline { color: #fff; border-color: var(--line2); }
+.home :is(#hizmetler, #urunler, #yaklasim) .btn-outline { background: transparent; color: #fff; border-color: var(--line2); }
 
 /* Çerez bandındaki bağlantı metinden yalnız renkle ayrılmasın (erişilebilirlik) */
 #cc-banner a, .yasal-metin a { text-decoration: underline; text-underline-offset: 2px; }
@@ -55,3 +55,14 @@ main p a:not(.btn):not(.card) { color: var(--mint, #8af0b5); }
 .badge-ok { background: #1f4a37 !important; color: #c9f7dc !important; }
 .info-box h2{font-size:.85rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;font-weight:600}
 .info-box h2 .ic{width:16px;height:16px;color:var(--primary)}
+
+/* Oto Bakım tanıtım videoları (dikey 9:16) */
+.tanitim-videolar{display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
+.tanitim-video{margin:0;width:min(300px,100%);display:flex;flex-direction:column;gap:14px}
+.tanitim-cerceve{position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#0b1220;border:6px solid #0f172a;box-shadow:0 24px 48px -20px rgba(15,23,42,.45)}
+.tanitim-cerceve video{display:block;width:100%;height:100%;object-fit:cover}
+.tanitim-video figcaption{font-size:.92rem;color:var(--muted,#475569);line-height:1.5;text-align:center}
+.tanitim-video figcaption strong{display:block;color:var(--ink,#0f172a);font-size:1rem}
+.tanitim-vitrin{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.tanitim-vitrin .tanitim-videolar{justify-content:flex-start}
+@media (max-width:900px){.tanitim-vitrin{grid-template-columns:1fr}.tanitim-vitrin .tanitim-videolar{justify-content:center}}

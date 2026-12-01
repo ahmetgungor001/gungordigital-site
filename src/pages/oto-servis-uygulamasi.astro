@@ -1,6 +1,7 @@
 ---
 import Yerlesim from '../layouts/Yerlesim.astro';
 import Ikon from '../components/Ikon.astro';
+import TanitimVideosu from '../components/TanitimVideosu.astro';
 import { SITE, OTO_SERVIS, waMesaj } from '../data/site';
 
 const ozellikler = [
@@ -9,12 +10,13 @@ const ozellikler = [
   { ikon: 'wa', baslik: 'WhatsApp\'tan iş özeti', metin: 'Yapılan işleri ve tutarı tek dokunuşla müşterinin WhatsApp\'ına gönderin; “ne yaptınız, ne kadar?” sorusu biter.' },
   { ikon: 'cari', baslik: 'Cari ve veresiye takibi', metin: 'Kimin ne kadar borcu var, açık hesap ve taksitler tek ekranda. Tahsilatı girdiğiniz an bakiye güncellenir.' },
   { ikon: 'stok', baslik: 'Stok ve parça', metin: 'Parça stoğu iş emri kapandığında kendiliğinden düşer. Parçayı adından ya da kodundan bulursunuz.' },
+  { ikon: 'rapor', baslik: 'Kaçan parayı görün', metin: 'Toplam alacak, geciken taksitler ve parça maliyeti düşülmüş gerçek kâr tek ekranda. Unutulan veresiye artık defterde kaybolmaz.' },
+  { ikon: 'zil', baslik: 'Müşteriyi bakıma geri çağırın', metin: 'Bakımı yaklaşan ve geciken araçlar listelenir; tek dokunuşla arayın ya da WhatsApp\'tan hatırlatın. Hatırlatmadan dönen işi sayın.' },
+  { ikon: 'arac', baslik: 'Canlı takip linki', metin: 'Müşteri aracının ne durumda olduğunu linkten görür; “araba ne oldu usta?” telefonları azalır.' },
   { ikon: 'ekip', baslik: 'Bütün ekip aynı kayıtta', metin: 'Aynı tamirhanedeki ustalar aynı müşteriyi, aracı ve iş emrini görür. Kim ne yaptı belli olur.' },
 ];
 const yolHaritasi = [
   ['kamera', 'Kamerayla plaka okuma'],
-  ['arac', '“Aracım ne durumda?” canlı takip linki'],
-  ['zil', 'Periyodik bakım hatırlatma'],
 ];
 const jsonld = [
   JSON.stringify({
@@ -26,7 +28,18 @@ const jsonld = [
     inLanguage: 'tr-TR',
     url: `${SITE.url}/oto-servis-uygulamasi/`,
     publisher: { '@type': 'Organization', name: SITE.ad, url: SITE.url },
-    description: 'Sanayideki oto tamir ustaları için sesle iş emri, cari, stok ve WhatsApp ile müşteri bilgilendirme uygulaması.',
+    description: 'Sanayideki oto tamir ustaları için sesle iş emri, cari, stok, bakım hatırlatma ve WhatsApp ile müşteri bilgilendirme uygulaması.',
+  }),
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: 'Oto Bakım tanıtım videosu',
+    description: 'Oto Bakım ile kaçan parayı görme ve müşteriyi bakıma geri çağırma: cariler, taksitler, gerçek kâr, bakım hatırlatma, sesle iş emri ve WhatsApp.',
+    thumbnailUrl: `${SITE.url}/assets/video/oto-bakim-tanitim.webp`,
+    contentUrl: `${SITE.url}/assets/video/oto-bakim-tanitim.mp4`,
+    uploadDate: '2026-12-01',
+    duration: 'PT1M4S',
+    inLanguage: 'tr-TR',
   }),
   JSON.stringify({
     '@context': 'https://schema.org',
@@ -41,7 +54,7 @@ const pilotMesaj = waMesaj('Merhaba, oto servis uygulamasını denemek istiyorum
 ---
 <Yerlesim
   baslik="Oto Servis Programı: Sesle İş Emri, Cari ve Stok Takibi"
-  aciklama="Sanayideki oto tamir ustaları için mobil oto servis programı: konuşarak iş emri, arayan müşteriyi tanıma, WhatsApp'tan iş özeti, cari, veresiye ve stok takibi."
+  aciklama="Sanayideki oto tamir ustaları için oto servis programı: konuşarak iş emri, kaçan parayı görme, bakım hatırlatma, arayan müşteriyi tanıma, WhatsApp'tan iş özeti, cari ve stok takibi. Tanıtım videosunu izleyin."
   jsonld={jsonld}
 >
   <div class="page-hero-shell">
@@ -51,7 +64,7 @@ const pilotMesaj = waMesaj('Merhaba, oto servis uygulamasını denemek istiyorum
           <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> › Oto Servis Uygulaması</nav>
           <span class="label">Oto tamir ustaları için</span>
           <h1 style="margin-top:8px">Defteri bırakın, iş emrini konuşarak açın</h1>
-          <p class="lead">Usta, sanayideki oto tamirhaneleri için yapılmış bir mobil uygulama. İş emri, müşteri borcu, parça stoğu ve müşteriye WhatsApp'tan bilgi tek yerde; elleriniz yağlıyken bile sesle kullanılır.</p>
+          <p class="lead">Oto Bakım, sanayideki oto tamirhaneleri için yapılmış bir mobil ve web uygulaması. İş emri, müşteri borcu, parça stoğu ve müşteriye WhatsApp'tan bilgi tek yerde; elleriniz yağlıyken bile sesle kullanılır.</p>
           <div class="btns">
             <a class="btn btn-primary" href={OTO_SERVIS.uygulamaUrl} rel="noopener">Uygulamayı açın <Ikon ad="ok" /></a>
             <a class="btn btn-wa" href={pilotMesaj} rel="noopener"><Ikon ad="wa" />Dükkanımda denemek istiyorum</a>
@@ -68,7 +81,18 @@ const pilotMesaj = waMesaj('Merhaba, oto servis uygulamasını denemek istiyorum
     </section>
   </div>
 
-  <section class="section">
+  <section class="section" id="tanitim-videosu">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Videolu tanıtım</div>
+        <h2>Oto Bakım'ı 1 dakikada izleyin</h2>
+        <p>Unutulan veresiyeyi, geciken taksiti ve bakımı gelen müşteriyi nasıl önünüze koyduğunu görün.</p>
+      </div>
+      <TanitimVideosu />
+    </div>
+  </section>
+
+  <section class="section alt">
     <div class="wrap">
       <div class="section-head">
         <div class="label">Neler yapar?</div>
@@ -87,12 +111,12 @@ const pilotMesaj = waMesaj('Merhaba, oto servis uygulamasını denemek istiyorum
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap split">
       <div>
         <div class="label">Fark</div>
         <h2>Telefon çaldığında kim aradığını bilirsiniz</h2>
-        <p>Oto servis programlarının çoğu iş emri, cari ve stok tutar. Usta bunlara ek olarak Android telefonda arayan müşteriyi tanır: “Mehmet Bey, 34 ABC 123, 1.250 TL borç” bilgisi telefon çalarken ekrana gelir.</p>
+        <p>Oto servis programlarının çoğu iş emri, cari ve stok tutar. Oto Bakım bunlara ek olarak Android telefonda arayan müşteriyi tanır: “Mehmet Bey, 34 ABC 123, 1.250 TL borç” bilgisi telefon çalarken ekrana gelir.</p>
         <p>Böylece telefonu açtığınızda müşteriyi, aracını ve hesabını zaten bilirsiniz.</p>
       </div>
       <aside class="panel">

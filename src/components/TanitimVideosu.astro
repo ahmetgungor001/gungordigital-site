@@ -1,0 +1,48 @@
+---
+/**
+ * Oto Bakım tanıtım videoları (dikey, 9:16). Sesli tanıtım tıklanınca oynar;
+ * mobil ekran videosu sessiz döngüdür ve yalnız görünür olduğunda yüklenip oynar.
+ */
+interface Props { kompakt?: boolean }
+const { kompakt = false } = Astro.props;
+---
+<div class:list={['tanitim-videolar', { kompakt }]}>
+  <figure class="tanitim-video">
+    <div class="tanitim-cerceve">
+      <video controls preload="none" playsinline poster="/assets/video/oto-bakim-tanitim.webp" width="720" height="1280"
+        aria-label="Oto Bakım sesli tanıtım videosu">
+        <source src="/assets/video/oto-bakim-tanitim.mp4" type="video/mp4">
+      </video>
+    </div>
+    <figcaption><strong>Sesli tanıtım · 1 dk</strong> Kaçan para nasıl görünür olur, müşteri bakıma nasıl geri çağrılır.</figcaption>
+  </figure>
+  {!kompakt && (
+    <figure class="tanitim-video">
+      <div class="tanitim-cerceve">
+        <video class="otomatik-oynat" muted loop playsinline preload="none" poster="/assets/video/oto-bakim-mobil.webp" width="720" height="1280"
+          aria-label="Oto Bakım mobil uygulama ekranları">
+          <source src="/assets/video/oto-bakim-mobil.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption><strong>Telefonda · 43 sn</strong> Cariler, taksitler, bakım hatırlatma, sesle iş emri ve WhatsApp.</figcaption>
+    </figure>
+  )}
+</div>
+
+<script>
+  // Sessiz döngü videosu: ekrana girince yüklenip oynar, çıkınca durur (gereksiz veri harcamaz).
+  const videolar = document.querySelectorAll<HTMLVideoElement>('video.otomatik-oynat');
+  const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!azHareket && 'IntersectionObserver' in window) {
+    const gozcu = new IntersectionObserver((girdiler) => {
+      for (const g of girdiler) {
+        const v = g.target as HTMLVideoElement;
+        if (g.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }
+    }, { threshold: 0.4 });
+    videolar.forEach((v) => gozcu.observe(v));
+  } else {
+    videolar.forEach((v) => (v.controls = true));
+  }
+</script>

@@ -1,7 +1,8 @@
 ---
 import Yerlesim from '../layouts/Yerlesim.astro';
 import Ikon from '../components/Ikon.astro';
-import { SITE, HIZMETLER, OYUNLAR } from '../data/site';
+import TanitimVideosu from '../components/TanitimVideosu.astro';
+import { SITE, HIZMETLER, OYUNLAR, OTO_SERVIS } from '../data/site';
 
 import { fabrikaHero, tarsusSayfa } from '../lib/eski';
 
@@ -78,14 +79,24 @@ const jsonld = [
         <h2>Uygulamalar ve oyunlar</h2>
         <p>Müşteri işlerinin yanında kendi ürünlerimizi de geliştiriyoruz. Her oyunun kendi sayfası var.</p>
       </div>
-      <div class="grid grid-3">
-        <a class="card urun-kart" href="/oto-servis-uygulamasi/">
-          <div class="icon-box"><Ikon ad="arac" /></div>
+      <div class="tanitim-vitrin" style="margin-bottom:48px">
+        <div>
           <span class="tagchip">OTO SERVİS UYGULAMASI</span>
-          <h3>Usta: sesle iş emri</h3>
-          <p>Sanayideki oto tamir ustaları için konuşarak iş emri açma, cari ve stok takibi, WhatsApp'tan müşteriye iş özeti.</p>
-          <span class="more">İncele <Ikon ad="ok" /></span>
-        </a>
+          <h3 style="font-size:1.6rem;margin-top:12px">Oto Bakım: kaçan parayı görün, müşteriyi bakıma geri çağırın</h3>
+          <p>Sanayideki oto tamir ustaları için iş emri ve ön muhasebe uygulaması. Unutulan veresiye, geciken taksit ve bakımı gelen müşteri tek ekranda; iş emri sesle açılır, iş bitince müşteriye WhatsApp'tan özet gider.</p>
+          <ul class="checks" style="margin:16px 0 24px">
+            <li><Ikon ad="rapor" /><span>Toplam alacak, geciken taksit ve gerçek kâr</span></li>
+            <li><Ikon ad="zil" /><span>Bakımı gelen müşteriye tek dokunuşla hatırlatma</span></li>
+            <li><Ikon ad="ses" /><span>Konuşarak iş emri, parça ve işçilik</span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn btn-primary" href="/oto-servis-uygulamasi/">Uygulamayı inceleyin <Ikon ad="ok" /></a>
+            <a class="btn btn-outline" href={OTO_SERVIS.uygulamaUrl} rel="noopener">Uygulamayı açın <Ikon ad="disari" /></a>
+          </div>
+        </div>
+        <TanitimVideosu kompakt />
+      </div>
+      <div class="grid grid-3">
         {OYUNLAR.map((o) => (
           <a class="card urun-kart" href={o.url} rel="noopener">
             <div class="icon-box"><Ikon ad="oyun" /></div>

@@ -33,7 +33,7 @@ export const OYUNLAR = [
 
 // Oto servis uygulaması. Mağaza linkleri boşsa rozetler gösterilmez.
 export const OTO_SERVIS = {
-  ad: 'Usta — Oto Servis Uygulaması',
+  ad: 'Oto Bakım — Oto Servis Uygulaması',
   uygulamaUrl: 'https://usta.gungordigital.com/',
   appStore: '',
   googlePlay: '',
