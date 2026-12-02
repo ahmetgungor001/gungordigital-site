@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /derin/
 Allow: /
 
 Sitemap: https://gungordigital.com/sitemap-index.xml
