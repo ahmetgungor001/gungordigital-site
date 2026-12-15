@@ -63,7 +63,7 @@ const pilotMesaj = waMesaj('Merhaba, oto servis uygulamasını denemek istiyorum
         <div>
           <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> › Oto Servis Uygulaması</nav>
           <span class="label">Oto tamir ustaları için</span>
-          <h1 style="margin-top:8px">Defteri bırakın, iş emrini konuşarak açın</h1>
+          <h1 style="margin-top:8px">Oto Bakım: Oto servis ve iş emri programı</h1>
           <p class="lead">Oto Bakım, sanayideki oto tamirhaneleri için yapılmış bir mobil ve web uygulaması. İş emri, müşteri borcu, parça stoğu ve müşteriye WhatsApp'tan bilgi tek yerde; elleriniz yağlıyken bile sesle kullanılır.</p>
           <div class="btns">
             <a class="btn btn-primary" href={OTO_SERVIS.uygulamaUrl} rel="noopener">Uygulamayı açın <Ikon ad="ok" /></a>
@@ -89,6 +89,21 @@ const pilotMesaj = waMesaj('Merhaba, oto servis uygulamasını denemek istiyorum
         <p>Unutulan veresiyeyi, geciken taksiti ve bakımı gelen müşteriyi nasıl önünüze koyduğunu görün.</p>
       </div>
       <TanitimVideosu />
+    </div>
+  </section>
+
+  <section class="section alt" id="ornek-is-emri">
+    <div class="wrap split">
+      <div>
+        <div class="label">Örnek servis kaydı</div>
+        <h2>Bir yağ değişimi kaydı nasıl tutulur?</h2>
+        <p>Örnekteki araç 92.000 kilometrede servise geliyor. Usta, yapılan işi ve kullanılan parçayı aynı iş emrine giriyor.</p>
+      </div>
+      <ol>
+        <li><strong>Aracı kaydedin.</strong> Plakayı ve kilometreyi girip iş emrini açın. İsterseniz bu bilgileri sesle söyleyin.</li>
+        <li><strong>İşi ve parçayı ayrı yazın.</strong> Yağ değişimi işçilik, yağ filtresi parça olarak kayda girer. Kayıt kapanınca kullanılan parça stoktan düşer.</li>
+        <li><strong>Tahsilatı işleyin.</strong> Müşteri tutarın bir kısmını öderse kalanını cari hesabında görürsünüz. İsterseniz iş özetini WhatsApp’tan gönderirsiniz.</li>
+      </ol>
     </div>
   </section>
 
