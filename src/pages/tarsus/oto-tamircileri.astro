@@ -1,0 +1,58 @@
+---
+import Yerlesim from '../../layouts/Yerlesim.astro';
+import isletmeler from '../../data/tamirci-rehberi.json';
+const liste = [...isletmeler].sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+const mahalleler = [...new Set(liste.map((kayit) => kayit.mahalle))].sort((a, b) => a.localeCompare(b, 'tr'));
+---
+<Yerlesim baslik="Tarsus Oto Tamircileri | Güngör Digital" aciklama="Tarsus’taki oto tamircilerini mahalleye ve yaptıkları işe göre bulun." noindex={liste.length === 0}>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Tarsus oto tamircileri</h1>
+        <p>Mahalleye veya yaptırmak istediğiniz işe göre arayın. İş saatlerini ve randevuyu servisle teyit edin.</p>
+      </div>
+      {liste.length > 0 && (
+        <form id="tamirci-filtre" role="search" aria-label="Tamirci rehberinde ara">
+          <p><label for="tamirci-ara">İşletme adı veya hizmet</label> <input id="tamirci-ara" type="search" placeholder="Örneğin oto elektrik"></p>
+          <p><label for="tamirci-mahalle">Mahalle</label> <select id="tamirci-mahalle"><option value="">Tüm mahalleler</option>{mahalleler.map((mahalle) => <option value={mahalle}>{mahalle}</option>)}</select></p>
+        </form>
+      )}
+      <p id="tamirci-sonuc" role="status">{liste.length ? liste.length + ' işletme' : 'Henüz doğrulanmış işletme eklenmedi.'}</p>
+      <div class="grid grid-3">
+        {liste.map(({ ad, mahalle, hizmet, instagram }) => (
+          <article class="card" data-tamirci data-mahalle={mahalle} data-arama={ad + ' ' + hizmet + ' ' + mahalle}>
+            <h2>{ad}</h2><p>{mahalle} · {hizmet}</p>
+            <a href={instagram} rel="noopener">Instagram: {ad}</a>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:24px">İşletmeniz eksikse veya bir bağlantı değiştiyse <a href="/iletisim/">bize yazın</a>.</p>
+    </div>
+  </section>
+</Yerlesim>
+<style>
+  [data-tamirci][hidden] { display: none !important; }
+  #tamirci-filtre label { display: inline-block; min-width: 11rem; }
+  #tamirci-filtre input, #tamirci-filtre select { max-width: 100%; font: inherit; padding: .4rem; }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#tamirci-filtre');
+  const arama = document.querySelector<HTMLInputElement>('#tamirci-ara');
+  const mahalle = document.querySelector<HTMLSelectElement>('#tamirci-mahalle');
+  const sonuc = document.querySelector<HTMLElement>('#tamirci-sonuc');
+  const kartlar = document.querySelectorAll<HTMLElement>('[data-tamirci]');
+  const normalize = (metin: string) => metin.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/ı/g, 'i').trim();
+  function filtrele() {
+    const kelimeler = normalize(arama?.value ?? '').split(/\s+/).filter(Boolean);
+    let toplam = 0;
+    kartlar.forEach((kart) => {
+      const metin = normalize(kart.dataset.arama ?? '');
+      kart.hidden = Boolean(mahalle?.value && kart.dataset.mahalle !== mahalle.value) || !kelimeler.every((kelime) => metin.includes(kelime));
+      if (!kart.hidden) toplam++;
+    });
+    if (sonuc) sonuc.textContent = toplam ? toplam + ' işletme' : 'Aramanıza uyan işletme bulunamadı.';
+  }
+  form?.addEventListener('submit', (event) => { event.preventDefault(); filtrele(); });
+  arama?.addEventListener('input', filtrele);
+  mahalle?.addEventListener('change', filtrele);
+</script>
