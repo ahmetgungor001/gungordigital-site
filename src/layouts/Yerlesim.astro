@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Efektler from '../components/Efektler.astro';
 import { SITE } from '../data/site';
 import { basScriptleri, dogrulamaMetalari, tarsusSayfa } from '../lib/eski';
 
@@ -65,6 +66,7 @@ const mainSinif = (mainAttr.match(/class\s*=\s*"([^"]*)"/) || [])[1] || '';
     <slot />
   </main>
   <Footer />
+  <Efektler />
   <script is:inline src={`/assets/main.js?v=${surum('main.js')}`} defer></script>
   {govdeScriptleri.map((s) => <Fragment set:html={s} />)}
 </body>

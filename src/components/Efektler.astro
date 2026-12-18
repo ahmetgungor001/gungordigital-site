@@ -1,0 +1,54 @@
+---
+// Site geneli oyun hissi: kaydırırken sırayla beliren bölümler (hafif, saf CSS + IntersectionObserver)
+// ve PixiJS tıklama efektleri (src/scripts/efektler.js, sayfa yüklendikten sonra yüklenir).
+// "Hareketi azalt" açık olanlarda hiçbiri çalışmaz.
+---
+<script is:inline>
+  // İlk boyamadan önce: beliren öğeleri gizlemek için işaret (JS yoksa içerik hep görünür kalır)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('gd-hareket');
+</script>
+
+<script>
+  const hareketAz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!hareketAz) {
+    // Kaydırınca belirme: kartlar ve bölüm başlıkları sırayla yukarı kayarak gelir
+    const hedefler = document.querySelectorAll(
+      'main .section-head, main .card, main .process > div, main .tanitim-vitrin, main .split > *, main .panel, main .faq-acc details'
+    );
+    const gozcu = new IntersectionObserver((girdiler) => {
+      for (const g of girdiler) {
+        if (!g.isIntersecting) continue;
+        g.target.classList.add('gd-gorundu');
+        gozcu.unobserve(g.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    hedefler.forEach((el) => {
+      const kardesler = el.parentElement ? [...el.parentElement.children] : [];
+      el.style.setProperty('--gd-sira', String(Math.min(kardesler.indexOf(el), 6)));
+      el.classList.add('gd-belir');
+      gozcu.observe(el);
+    });
+
+    // Tıklama efektleri (PixiJS): sayfa yüklenip tarayıcı boşa çıkınca
+    const yukle = () => import('../scripts/efektler.js').catch(() => {});
+    const bosta = () => ('requestIdleCallback' in window ? requestIdleCallback(yukle, { timeout: 1500 }) : setTimeout(yukle, 400));
+    let gecis = false;
+    try { gecis = !!sessionStorage.getItem('gd-efekt'); } catch { /* yok say */ }
+    if (gecis) yukle();                       // sayfa geçişinden gelindi: giriş ışığı gecikmesin
+    else if (document.readyState === 'complete') bosta(); else addEventListener('load', bosta, { once: true });
+  }
+</script>
+
+<style is:global>
+  .gd-hareket .gd-belir { opacity: 0; transform: translateY(22px) scale(.985);
+    transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1);
+    transition-delay: calc(var(--gd-sira, 0) * 70ms); }
+  .gd-hareket .gd-belir.gd-gorundu { opacity: 1; transform: none; }
+  /* Kartlar: üzerine gelince hafif kalkma + nane ışıltı */
+  .gd-hareket .card.gd-gorundu { transition: opacity .6s, transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; transition-delay: 0s; }
+  .gd-hareket .card.gd-gorundu:hover { transform: translateY(-6px); box-shadow: 0 14px 34px #8ef2ba29, 0 0 0 1px #8ef2ba59; }
+  .gd-hareket .btn { transition: transform .15s, background .2s, box-shadow .2s; }
+  .gd-hareket .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #8ef2ba33; }
+  .gd-hareket .btn:active { transform: translateY(1px) scale(.97); }
+  @media (prefers-reduced-motion: reduce) { .gd-belir { opacity: 1 !important; transform: none !important; } }
+</style>
