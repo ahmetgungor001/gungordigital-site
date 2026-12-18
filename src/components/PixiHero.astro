@@ -1,0 +1,85 @@
+---
+// Ana sayfa hero'su: köşedeki kutudan süzülen ışıkla doğan 2.5D Dijital Fabrika (PixiJS 8).
+// Sahne betiği (src/scripts/fabrika-pixi.js) sayfa yüklenip tarayıcı boşa çıkınca dinamik olarak yüklenir;
+// "hareketi azalt" açık olanlar ve JS'siz ziyaretçiler sabit SVG'yi görür.
+---
+<section class="hero fb-hero">
+  <div class="wrap fb-baslik-alani">
+    <span class="pill">Güngör Digital / Tarsus, Mersin</span>
+    <h1>Üretim için <span class="accent">yazılım geliştiriyoruz.</span></h1>
+  </div>
+  <div class="fb-kutu" id="fb-kutu">
+    <img class="fb-yedek" src="/assets/dijital-fabrika.svg?v=2" width="800" height="450"
+      alt="Güngör Digital dijital fabrikası: hizmetler ve oyunlar üretim hattında" fetchpriority="high">
+    <div id="fb-sahne" class="fb-sahne" role="img"
+      aria-label="Köşedeki kutudan süzülen ışıkla kurulan dijital fabrika: Google Ads, ERP ve CRM, yapay zekâ, mobil uygulama, kurumsal web, Meta reklamları, Boncuk ve Kelime Oyunu 3D, Oto Bakım istasyonları."></div>
+    <div class="fb-ipucu">Bir istasyona dokunun</div>
+    <button class="fb-gec" id="fb-gec" type="button">Geç ›</button>
+    <div class="fb-kart" id="fb-kart" role="dialog" aria-live="polite">
+      <button id="fb-kapat" type="button" aria-label="Kapat">×</button>
+      <small id="fb-etiket"></small><h3 id="fb-baslik"></h3><p id="fb-metin"></p>
+      <a id="fb-link" href="/">Detaylı bilgi →</a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // İlk boyamadan önce: JS var ve hareket azaltılmamışsa yedek SVG gizlenir (sahne gelince boşluk olmasın diye).
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('fb-kutu').classList.add('fb-js');
+</script>
+
+<script>
+  const kutu = document.getElementById('fb-kutu');
+  const hareketAz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (kutu && !hareketAz) {
+    const yukle = () => import('../scripts/fabrika-pixi.js').catch(() => kutu.classList.remove('fb-js'));
+    const bosta = () => ('requestIdleCallback' in window ? requestIdleCallback(yukle, { timeout: 1200 }) : setTimeout(yukle, 300));
+    if (document.readyState === 'complete') bosta(); else addEventListener('load', bosta, { once: true });
+  }
+</script>
+
+<style is:global>
+  .home .fb-hero { background:#190d2b; padding:0; overflow:hidden; }
+  .fb-baslik-alani { position:relative; z-index:2; pointer-events:none; }
+  .fb-baslik-alani a { pointer-events:auto; }
+
+  /* Çerçevesiz sahne: kenarlar sayfa zeminine (#190d2b) erir */
+  .fb-kutu { position:relative; width:100%; aspect-ratio:16/9; max-height:92vh; margin-top:clamp(-70px,-4vw,-20px); }
+  .fb-sahne { position:absolute; inset:0;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 8%),linear-gradient(to bottom,transparent 0,#000 7%,#000 92%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent 0,#000 8%),linear-gradient(to bottom,transparent 0,#000 7%,#000 92%,transparent 100%);
+    mask-composite:intersect; }
+  .fb-sahne canvas { display:block; }
+  .fb-yedek { position:absolute; inset:auto 0 0; width:100%; height:100%; object-fit:contain; object-position:center bottom; }
+  .fb-kutu.fb-js .fb-yedek, .fb-kutu.hazir .fb-yedek { display:none; }
+  .fb-kutu:not(.hazir) .fb-ipucu, .fb-kutu:not(.hazir) .fb-gec { display:none; }
+
+  .fb-ipucu { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); font-size:12px; color:#e9dff3;
+    opacity:.6; pointer-events:none; white-space:nowrap; z-index:2; }
+  .fb-gec { position:absolute; left:clamp(20px,4vw,54px); bottom:10px; z-index:2; background:#140a24c0; color:#f3ecff;
+    border:1px solid #82f5b859; border-radius:999px; padding:7px 14px; font:600 12px/1 inherit; min-height:0; cursor:pointer; }
+  .fb-gec:hover { border-color:#8ef2ba; color:#8ef2ba; }
+  .fb-gec[hidden] { display:none; }
+
+  .fb-kart { position:absolute; z-index:3; width:270px; padding:16px 16px 14px; border-radius:16px; color:#f3ecff;
+    background:linear-gradient(180deg,#3b2263,#24133d); border:1px solid #b598dc73; border-top:3px solid var(--renk,#8ef2ba);
+    box-shadow:0 18px 40px #00000073; opacity:0; transform:translateY(8px) scale(.97);
+    transition:opacity .18s, transform .18s; pointer-events:none; }
+  .fb-kart.acik { opacity:1; transform:none; pointer-events:auto; }
+  .fb-kart small { font-size:10px; letter-spacing:.16em; font-weight:800; color:#8ef2ba; }
+  .fb-kart h3 { margin:4px 0 6px; font-size:18px; color:#fff; }
+  .fb-kart p { margin:0 0 12px; font-size:14px; line-height:1.45; color:#e6daf1; }
+  .fb-kart a { display:inline-block; padding:9px 14px; border-radius:10px; background:#8ef2ba; color:#1b0f2e;
+    font-weight:800; font-size:14px; text-decoration:none; }
+  .fb-kart button { position:absolute; right:8px; top:6px; background:none; border:0; color:#f3ecff; font-size:20px;
+    opacity:.6; cursor:pointer; min-height:0; padding:4px; }
+
+  @media (max-width:700px) {
+    .fb-kutu { aspect-ratio:1/1; margin-top:-30px; }
+    .fb-ipucu { font-size:11px; bottom:8px; }
+    .fb-gec { left:14px; bottom:6px; }
+    .fb-kart { left:12px !important; right:12px; width:auto; top:auto !important; bottom:12px; }
+  }
+  @media (max-width:480px) { .fb-kutu { aspect-ratio:4/5; } }
+</style>

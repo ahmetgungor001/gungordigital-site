@@ -2,13 +2,14 @@
 import Yerlesim from '../layouts/Yerlesim.astro';
 import Ikon from '../components/Ikon.astro';
 import TanitimVideosu from '../components/TanitimVideosu.astro';
+import PixiHero from '../components/PixiHero.astro';
 import { SITE, HIZMETLER, OYUNLAR, OTO_SERVIS } from '../data/site';
 
-import { fabrikaHero, tarsusSayfa } from '../lib/eski';
+import { tarsusSayfa } from '../lib/eski';
 
 const kartlar = HIZMETLER.filter((h) => h.ozet);
-// Eski ana sayfadaki fabrika sahnesi varsa aynen kullanılır; yoksa sade hero gösterilir.
-const fabrika = fabrikaHero();
+// Hero: PixiJS 2.5D Dijital Fabrika (components/PixiHero.astro).
+// Eski three.js sahnesi (fabrikaHero + public/assets/fabrika.js) geri dönüş için dosyalarda duruyor.
 const jsonld = [
   JSON.stringify({
     '@context': 'https://schema.org',
@@ -28,27 +29,9 @@ const jsonld = [
   baslik="Güngör Digital | Tarsus ve Mersin Yazılım ve Reklam Ajansı"
   aciklama="Tarsus ve Mersin'de ERP danışmanlığı, mobil uygulama, Google ve Meta reklamları, kurumsal web sitesi. Kendi uygulamalarımızı ve oyunlarımızı da geliştiriyoruz."
   jsonld={jsonld}
-  govdeScriptleri={fabrika?.scriptler ?? []}
   govdeSinif={tarsusSayfa('index')?.govdeSinif || 'home'}
 >
-  {fabrika ? <Fragment set:html={fabrika.html} /> : (
-  <div class="page-hero-shell">
-    <section class="hero-light">
-      <div class="wrap page-hero">
-        <div>
-          <span class="label">Tarsus · Mersin · Yazılım ve dijital ajans</span>
-          <h1 style="margin-top:8px">İşletmenize yazılım, reklam ve dijital ürünler</h1>
-          <p class="lead">Tarsus ve Mersin'deki işletmelere ERP danışmanlığı, mobil uygulama, Google ve Meta reklamları ve kurumsal web sitesi hizmeti veriyoruz. Kendi uygulamalarımızı ve oyunlarımızı da geliştiriyoruz.</p>
-          <div class="btns">
-            <a class="btn btn-primary" href="/iletisim/">Ücretsiz keşif görüşmesi <Ikon ad="ok" /></a>
-            <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener"><Ikon ad="wa" />WhatsApp</a>
-          </div>
-        </div>
-        
-      </div>
-    </section>
-  </div>
-  )}
+  <PixiHero />
 
   <section class="section" id="hizmetler">
     <div class="wrap">
